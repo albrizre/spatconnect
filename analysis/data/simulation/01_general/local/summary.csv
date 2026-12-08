@@ -1,0 +1,8 @@
+"scenario","strength","n_rep","mean_connectivity_nominal","mean_moran_nominal","mean_connectivity_bh","mean_moran_bh","any_connectivity_bh","any_moran_bh","mean_overlap_nominal","mean_overlap_bh","bridge_any_connectivity_nominal","bridge_any_moran_nominal","bridge_any_connectivity_bh","bridge_any_moran_bh","bridge_any_q2","mean_background_connectivity_bh","mean_background_moran_bh","mean_connectivity_seconds","mean_moran_seconds"
+"null",0,50,1.16,2.9,0,0,0,0,0.32,0,NA,NA,NA,NA,NA,0,0,35.391999999996,0.0641999999992549
+"joined",0.8,50,2.26,4.56,0.06,0,0.06,0,1.14,0,0.4,0.56,0,0,0.74,0,0,34.8855999999994,0.0636000000021886
+"separated",0.8,50,2.22,4.8,0.04,0.04,0.04,0.02,1.32,0,NA,NA,NA,NA,NA,0,0.02,34.7971999999986,0.0622000000020489
+"thin_joined",0.8,50,2.14,4.18,0.04,0.04,0.04,0.02,1.12,0,0.08,0.1,0,0.02,0.46,0,0,34.8421999999951,0.0644000000017695
+"joined",1,50,2.62,5.24,0.12,0,0.12,0,1.54,0,0.42,0.6,0.02,0,0.86,0,0,33.7488000000012,0.0642000000015833
+"separated",1,50,2.44,5.06,0.04,0.04,0.04,0.02,1.52,0,NA,NA,NA,NA,NA,0,0.02,33.906999999996,0.0673999999999069
+"thin_joined",1,50,2.3,4.7,0.1,0,0.1,0,1.46,0,0.06,0.1,0,0,0.6,0,0,33.6975999999989,0.0627999999979511

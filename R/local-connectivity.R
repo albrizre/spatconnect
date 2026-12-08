@@ -18,12 +18,12 @@
 #' @param adjust Multiple-testing adjustment method passed to
 #'   [stats::p.adjust()]. Use `"none"` for no adjustment.
 #' @param alpha Significance level used for the optional profile classification.
-#' @param activation_tail Upper-tail proportion of the selected data vector used
-#'   to define high activation. The case study uses `0.15`.
-#' @param significance Which inferential value defines connector profiles:
+#' @param activation_tail Deprecated and ignored; retained for compatibility
+#'   with earlier scripts. The current profiles require no activation cut-off.
+#' @param significance Which inferential value defines the descriptive profiles:
 #'   `"unadjusted"` or `"adjusted"`.
-#' @param classify Logical; if `TRUE`, return core, bridge, and peak/trough
-#'   connector profiles.
+#' @param classify Logical; if `TRUE`, return merging-dominant and
+#'   activation-dominant profiles for significant active areas.
 #' @param progress Logical; display a text progress bar.
 #' @param keep_permutations Logical; if `TRUE`, retain the matrix of conditional
 #'   relabeling values of the local merging indicator.
@@ -75,7 +75,7 @@ local_connectivity <- function(
     seed = NULL,
     adjust = "BH",
     alpha = 0.05,
-    activation_tail = 0.15,
+    activation_tail = NULL,
     significance = c("unadjusted", "adjusted"),
     classify = TRUE,
     progress = interactive(),
@@ -91,10 +91,6 @@ local_connectivity <- function(
 
   if (length(alpha) != 1L || !is.finite(alpha) || alpha <= 0 || alpha >= 1) {
     stop("`alpha` must lie strictly between 0 and 1.", call. = FALSE)
-  }
-  if (length(activation_tail) != 1L || !is.finite(activation_tail) ||
-      activation_tail <= 0 || activation_tail >= 0.5) {
-    stop("`activation_tail` must lie strictly between 0 and 0.5.", call. = FALSE)
   }
 
   prep <- .prepare_signal(x, reference = reference, scale = scale)
@@ -118,7 +114,6 @@ local_connectivity <- function(
       seed = seed,
       adjust = adjust,
       alpha = alpha,
-      activation_tail = activation_tail,
       significance = significance,
       classify = classify,
       progress = progress,
@@ -144,7 +139,7 @@ local_connectivity <- function(
 
 .local_connectivity_one <- function(
     y, x, z, area_id, edges, adj, side, reference, scale,
-    n_perm, seed, adjust, alpha, activation_tail, significance,
+    n_perm, seed, adjust, alpha, significance,
     classify, progress, keep_permutations
 ) {
   if (!is.null(seed)) set.seed(seed)
@@ -204,16 +199,6 @@ local_connectivity <- function(
   z_score <- excess / null_sd
   z_score[!is.finite(z_score)] <- NA_real_
 
-  activation_cutoff <- max(
-    0,
-    as.numeric(stats::quantile(
-      y,
-      probs = 1 - activation_tail,
-      names = FALSE,
-      type = 7
-    ))
-  )
-
   profile <- rep(NA_character_, n)
   if (isTRUE(classify)) {
     p_for_class <- if (significance == "adjusted") p_adjusted else p_value
@@ -221,9 +206,7 @@ local_connectivity <- function(
       y = y,
       L = obs$L,
       p = p_for_class,
-      cutoff = activation_cutoff,
-      alpha = alpha,
-      side = side
+      alpha = alpha
     )
   }
 
@@ -255,8 +238,6 @@ local_connectivity <- function(
     n_perm = n_perm,
     adjust = adjust,
     alpha = alpha,
-    activation_tail = activation_tail,
-    activation_cutoff = activation_cutoff,
     significance = significance,
     results = results,
     integrated_B = obs$B,
@@ -269,20 +250,11 @@ local_connectivity <- function(
   out
 }
 
-.connectivity_profile <- function(y, L, p, cutoff, alpha, side) {
-  active <- y > 0
-  high <- active & y >= cutoff
-  significant <- is.finite(p) & p < alpha
-
-  out <- rep("Not significant", length(y))
-  out[active & !high & significant] <- "Bridge connector"
-  out[high & significant & L <= 0] <- "Core connector"
-
-  tail_label <- if (side == "superlevel") "Peak connector" else "Trough connector"
-  out[high & significant & L > 0] <- tail_label
-
-  factor(
-    out,
-    levels = c("Core connector", "Bridge connector", tail_label, "Not significant")
-  )
+# Classification is descriptive: the same rules apply to both filtrations.
+.connectivity_profile <- function(y, L, p, alpha) {
+  significant <- is.finite(y) & is.finite(L) & is.finite(p) & y > 0 & p < alpha
+  out <- rep("Other areas", length(y))
+  out[significant & L <= 0] <- "Merging-dominant"
+  out[significant & L > 0] <- "Activation-dominant"
+  factor(out, levels = c("Merging-dominant", "Activation-dominant", "Other areas"))
 }

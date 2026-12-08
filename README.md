@@ -38,7 +38,7 @@ Disconnected graphs and isolated areas are allowed.
 
 ## Installation
 
-The package is currently available from GitHub:
+The package is currently available from GitHub. Replace `<GitHub-user>` with the account hosting the repository:
 
 ```r
 # install.packages("remotes")
@@ -151,17 +151,14 @@ The current exact local implementation assumes that the positive values of the s
 
 ## Connectivity profiles
 
-When `classify = TRUE`, `local_connectivity()` combines activation, conditional evidence of unusually large merging, and the sign of the net contribution into four descriptive-inferential categories:
+When `classify = TRUE`, `local_connectivity()` provides two descriptive profiles among active areas with conditional p-values below `alpha`:
 
-- **Core connector**: high activation, significant conditional merging and \(L_i\leq 0\);
-- **Bridge connector**: significant conditional merging without belonging to the selected activation tail;
-- **Peak connector**: high activation and significant merging with \(L_i>0\) in the superlevel analysis;
-- **Trough connector**: the corresponding sublevel category; and
-- **Not significant** otherwise.
+- **Merging-dominant**: `A > 0`, significant merging, and `L <= 0`.
+- **Activation-dominant**: `A > 0`, significant merging, and `L > 0`.
 
-By default, high activation is defined using the upper 15% tail of the selected analysis vector (`activation_tail = 0.15`). Profiles use unadjusted p-values by default; set `significance = "adjusted"` to classify using multiplicity-adjusted values.
+All remaining areas are labeled `Other areas`. The same rules apply in both filtrations. No additional activation threshold is used. The old `activation_tail` argument is accepted but ignored for compatibility; the former `activation_cutoff` output is no longer returned. Profiles use unadjusted p-values by default; `significance = "adjusted"` uses the adjusted p-values instead.
 
-These labels summarize activation-connectivity configurations and should not be interpreted as causal mechanisms.
+These profiles summarize activation and merging; they do not rank structural importance, establish articulation-point status, or provide separate hypothesis tests.
 
 ## Using an areal map
 
@@ -203,27 +200,9 @@ Other supported choices include `reference = "median"`, `reference = "zero"`, a 
 
 These choices affect the substantive meaning and units of the thresholds and integrated quantities and should therefore be reported in applications.
 
-## Reproducing the Italian COVID-19 case study
+## Reproducing the paper
 
-The repository contains:
-
-```text
-analysis/reproduce_italy_case_study.R
-```
-
-which reproduces the two-wave Italian NUTS-3 COVID-19 analysis accompanying the methodological paper. The script downloads the required public data, constructs queen contiguity, calls `spatconnect` for the proposed global and local connectivity analyses, computes Local Moran's I as a benchmark, and produces the manuscript figures and tables.
-
-The main settings are:
-
-- 80 equally spaced thresholds for the global Betti-0 curves;
-- 1999 global random relabelings;
-- 1999 conditional local relabelings per focal area;
-- 1999 conditional permutations for Local Moran's I;
-- within-wave mean as the reference level;
-- within-wave standard deviation as the scale; and
-- activation-tail proportion \(\eta=0.15\).
-
-The conditional local procedure is the computationally intensive part. With \(n\) areas and \(R\) relabelings, approximately \(nR\) local decompositions are recomputed for each analysis direction.
+The five numbered scripts in [`analysis/`](analysis/) cover the Italian case study, the simulations, figures, sensitivity to the spatial graph and reference level, and the perturbation analysis. See [`analysis/README.md`](analysis/README.md) for instructions. Archived numerical results are included so that the published figures and summaries can be inspected without repeating the conditional permutations.
 
 ## Citation
 

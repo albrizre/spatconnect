@@ -1,0 +1,5 @@
+"size","contrast","n_rep","mean_M_difference","mean_p_lisc_difference","max_abs_p_moran_difference","local_LISC_rate_difference","local_LISC_MCSE","merge_only_LISC","global_connectivity_rate_difference","global_connectivity_MCSE","global_moran_rate_difference"
+"large","balanced",500,0.517323411448058,-0.380394,0,0,0,0,0,0,0
+"small","balanced",500,0.71488056190317,-0.259707,0,1,0,1,0,0,-0.91
+"large","ordinary",500,0.55144894622308,-0.380895,0,0,0,0,0,0,0
+"small","ordinary",500,0.806656746260217,-0.25948,0,1,0,1,0,0,-0.036

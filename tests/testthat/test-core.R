@@ -153,3 +153,22 @@ test_that("exact positive vertex ties are rejected by the local method", {
     "exactly tied positive selected values"
   )
 })
+
+
+test_that("balance profiles use nominal significance, activity and the sign of L", {
+  expect_identical(as.character(spatconnect:::.connectivity_profile(
+    y = c(2, 1, 0, -1, 3, 4), L = c(0, 0.5, 0, -2, -1, 1),
+    p = c(0.01, 0.02, 0.01, 0.01, 0.05, 0.2), alpha = 0.05)),
+    c("Merging-dominant", "Activation-dominant", rep("Other areas", 4)))
+})
+
+test_that("legacy activation_tail does not change results", {
+  x <- c(3, 2, 1, -1)
+  edges <- data.frame(i = c(1, 2, 3), j = c(2, 3, 4))
+  a <- local_connectivity(x, edges, reference = 0, scale = "none",
+                         n_perm = 9, seed = 12, progress = FALSE)
+  b <- local_connectivity(x, edges, reference = 0, scale = "none",
+                         n_perm = 9, seed = 12, activation_tail = 0.15,
+                         progress = FALSE)
+  expect_identical(a, b)
+})

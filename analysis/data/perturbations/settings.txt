@@ -1,0 +1,32 @@
+Gaussian seed base: 20261207
+Permutation seed base: 712026
+Permutations: 1999
+spatconnect version: 0.1.0
+R version 4.3.1 (2023-06-16 ucrt)
+Platform: x86_64-w64-mingw32/x64 (64-bit)
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+
+
+locale:
+[1] LC_COLLATE=Spanish_Spain.utf8  LC_CTYPE=Spanish_Spain.utf8    LC_MONETARY=Spanish_Spain.utf8
+[4] LC_NUMERIC=C                   LC_TIME=Spanish_Spain.utf8    
+
+time zone: Europe/Madrid
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] spdep_1.3-3   spData_2.3.3  ggplot2_3.5.1 sf_1.1-1     
+
+loaded via a namespace (and not attached):
+ [1] vctrs_0.6.5        cli_3.6.3          rlang_1.1.4        DBI_1.2.3          KernSmooth_2.23-21 generics_0.1.3    
+ [7] glue_1.8.0         colorspace_2.1-1   e1071_1.7-14       sp_2.2-1           scales_1.3.0       grid_4.3.1        
+[13] spatconnect_0.1.0  munsell_0.5.1      classInt_0.4-10    tibble_3.2.1       lifecycle_1.0.4    compiler_4.3.1    
+[19] dplyr_1.1.4        Rcpp_1.0.14        pkgconfig_2.0.3    rstudioapi_0.17.1  farver_2.1.2       lattice_0.22-9    
+[25] wk_0.9.1           R6_2.5.1           class_7.3-22       tidyselect_1.2.1   pillar_1.10.1      magrittr_2.0.3    
+[31] tools_4.3.1        proxy_0.4-27       withr_3.0.2        gtable_0.3.6       boot_1.3-28.1      deldir_2.0-4      
+[37] s2_1.1.6           units_0.8-5       
